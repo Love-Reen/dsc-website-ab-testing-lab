@@ -1,83 +1,43 @@
-# Website A/B Testing - Lab
+# Website A/B Test: Did the New Homepage Get More Clicks?
 
-## Introduction
+![CTR by group](images/ctr_by_group.png)
 
-In this lab, you'll get another chance to practice your skills at conducting a full A/B test analysis. It will also be a chance to practice your data exploration and processing skills! The scenario you'll be investigating is data collected from the homepage of a music app page for audacity.
+A complete A/B test analysis of a music app's homepage redesign. It covers data quality checks, turning the action log into one row per visitor, two hypothesis tests and a confidence interval for the lift.
 
-## Objectives
+## Result
 
-You will be able to:
-* Analyze the data from a website A/B test to draw relevant conclusions
-* Explore and analyze web action data
+| Group | Visitors | Clicks | Click-through rate |
+|---|---:|---:|---:|
+| Control (current page) | 3,332 | 932 | 28.0% |
+| Experiment (new page) | 2,996 | 928 | **31.0%** |
 
-## Exploratory Analysis
+- The new page lifted click-through by **+3.0 percentage points** (about +11% relative). The 95% CI is +0.75 to +5.25 points.
+- **Two-proportion z-test:** z = 2.62, one-sided **p = 0.004**. Reject H₀ at α = 0.05.
+- A binomial "expected clicks" test gives p = 0.0001. That test treats the control rate as known exactly, so it overstates the evidence. The notebook explains why the z-test is the better choice.
 
-Start by loading in the dataset stored in the file 'homepage_actions.csv'. Then conduct an exploratory analysis to get familiar with the data.
+**Recommendation:** the new homepage is a likely improvement. Before rolling it out, confirm that the extra clicks turn into sign-ups or listening time, since the lower end of the confidence interval is small.
 
-> Hints:
-    * Start investigating the id column:
-        * How many viewers also clicked?
-        * Are there any anomalies with the data; did anyone click who didn't view?
-        * Is there any overlap between the control and experiment groups? 
-            * If so, how do you plan to account for this in your experimental design?
+## Data
 
+`homepage_actions.csv` has 8,188 actions (6,328 views and 1,860 clicks) from 24 Sep 2016 to 18 Jan 2017. Checks found:
+- no duplicate views;
+- no clicks without a view;
+- no visitors in both groups.
 
-```python
-#Your code here
+## Repository
+
+```
+├── index.ipynb           # Full analysis
+├── homepage_actions.csv  # Raw action log
+├── images/               # Chart used above
+└── requirements.txt
 ```
 
-## Conduct a Statistical Test
+## Run it
 
-Conduct a statistical test to determine whether the experimental homepage was more effective than that of the control group.
-
-
-```python
-#Your code here
+```bash
+pip install -r requirements.txt
+jupyter notebook index.ipynb
 ```
 
-## Verifying Results
-
-One sensible formulation of the data to answer the hypothesis test above would be to create a binary variable representing each individual in the experiment and control group. This binary variable would represent whether or not that individual clicked on the homepage; 1 for they did and 0 if they did not. 
-
-The variance for the number of successes in a sample of a binomial variable with n observations is given by:
-
-## $n\bullet p (1-p)$
-
-Given this, perform 3 steps to verify the results of your statistical test:
-1. Calculate the expected number of clicks for the experiment group, if it had the same click-through rate as that of the control group. 
-2. Calculate the number of standard deviations that the actual number of clicks was from this estimate. 
-3. Finally, calculate a p-value using the normal distribution based on this z-score.
-
-### Step 1:
-Calculate the expected number of clicks for the experiment group, if it had the same click-through rate as that of the control group. 
-
-
-```python
-#Your code here
-```
-
-### Step 2:
-Calculate the number of standard deviations that the actual number of clicks was from this estimate.
-
-
-```python
-#Your code here
-```
-
-### Step 3: 
-Finally, calculate a p-value using the normal distribution based on this z-score.
-
-
-```python
-#Your code here
-```
-
-### Analysis:
-
-Does this result roughly match that of the previous statistical test?
-
-> Comment: **Your analysis here**
-
-## Summary
-
-In this lab, you continued to get more practice designing and conducting AB tests. This required additional work preprocessing and formulating the initial problem in a suitable manner. Additionally, you also saw how to verify results, strengthening your knowledge of binomial variables, and reviewing initial statistical concepts of the central limit theorem, standard deviation, z-scores, and their accompanying p-values.
+*Originally a Flatiron School / Moringa School data science lab, completed and written up as a standalone analysis.*
